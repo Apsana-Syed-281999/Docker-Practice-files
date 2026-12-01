@@ -16,9 +16,13 @@ Do certifications on Jenkins, Docker, k8s and Terraform
 Create a Pipeline and include stages(code, cqa, quality-gates, owasp, build-test(if applicable), build-tag-push img(to ECR), deploy using container). And check if app works as expected.
 Then write the .yml file for the app(should have atleast deploy, hpa, pdb, svc, sts, resource-quota, secrets, configMap, limitations, Probes, affinity(if-possible)) and store them in a git.
 Write(Use) terraform code to create an Infra(min : VPC, it's components along with Private-SN, Bastion-Server, ASG(not required, bcz EKS has it's own ASG), LB, S3(with backend)), put this in Jenkins pipeline to create the Infra. 
-And finally use terraform code create EKS cluster in private-SN, and use ARGO-CD to pull the .yml from Git and deploy in EKS-cluster.
+And finally use terraform code create EKS cluster in private-SN through jenkins, and use ARGO-CD to pull the .yml from Git and deploy in EKS-cluster.
 
-
+In the above description : Completed following things.
+Create a Pipeline and include stages(code, cqa, quality-gates, owasp, build-tag-push img, deploy using container). And check if app works as expected.
+Then write the .yml file for the app(should have atleast deploy, hpa, pdb, svc, resource-quota, secrets, limitations, Probes, affinity(if-possible)) and store them in a git.
+And finally use terraform code create EKS cluster in existing SN through jenkins, and use ARGO-CD to pull the .yml from Git and deploy in EKS-cluster.
+##### what's left are: Pushing image to ECR instead of dockerhub, creating infra of vpc with private-SN, and finally creating the EKS in private-SN. #######
 
 ####Resume ####
 4 years -> AWS devops, 1 -> testing
