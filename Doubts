@@ -64,3 +64,5 @@ k8s: -> Blood-Bank -> 1. How to know whether should we use MYSQL_USER or DB_USER
 Terraform: -> Can we create two cloud at a time?
 Terraform: ->  Can we select the AMI options such as kernel 6, kernel6.1 etc.
 Terraform: -> Does terraform create the Linux based or ubuntu based instance based on the AMI we provide?
+
+AZURE: NSG and ASG -> What is difference b/w network SG and application SG. Because I created an NSG(allows 22, 80, 8080) attached it  2 VM(had only 22), after attaching now my both VM has (22,80,8080). Now i created ASG(with 1234 port allow), attached it to my NSG. Now the  both VM has(22,80,8080,1234). Why seperately ASG, instead i could have have simply attached 1234 directly in my NSG, instead of creating ASG
