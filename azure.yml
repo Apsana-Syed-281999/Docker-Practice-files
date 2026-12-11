@@ -1,0 +1,42 @@
+# Starter pipeline
+# Start with a minimal pipeline that you can customize to build and deploy your code.
+# Add steps that build, run tests, deploy, and more:
+# https://aka.ms/yaml
+
+trigger:
+- docker-webapp-task
+
+pool:
+  vmImage: ubuntu-24.04
+
+steps:
+- task: SonarQubePrepare@9
+  inputs:
+    SonarQube: 'mySonar'
+    scannerMode: 'other'
+    extraProperties: 'sonar.projectKey=My_Project'
+- task: JavaToolInstaller@1
+  inputs:
+    versionSpec: '11'
+    jdkArchitectureOption: 'x64'
+    jdkSourceOption: 'PreInstalled'
+- task: SonarQubePublish@9
+  inputs:
+    pollingTimeoutSec: '300'
+- task: MavenAuthenticate@0
+  inputs:
+    artifactsFeeds: 'myfeed'
+    mavenServiceConnections: 'maven'
+- task: Maven@4
+  inputs:
+    mavenPomFile: 'pom.xml'
+    goals: 'clean deploy'
+    publishJUnitResults: true
+    testResultsFiles: '**/surefire-reports/TEST-*.xml'
+    codeCoverageToolOption: 'JaCoCo'
+    javaHomeOption: 'JDKVersion'
+    mavenVersionOption: 'Default'
+    mavenAuthenticateFeed: false
+    effectivePomSkip: false
+    sonarQubeRunAnalysis: true
+    sqMavenPluginVersionChoice: 'latest'
