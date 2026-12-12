@@ -67,3 +67,4 @@ Terraform: -> Does terraform create the Linux based or ubuntu based instance bas
 
 AZURE: NSG and ASG -> What is difference b/w network SG and application SG. Because I created an NSG(allows 22, 80, 8080) attached it  2 VM(had only 22), after attaching now my both VM has (22,80,8080). Now i created ASG(with 1234 port allow), attached it to my NSG. Now the  both VM has(22,80,8080,1234). Why seperately ASG, instead i could have have simply attached 1234 directly in my NSG, instead of creating ASG
 AZURE: Docker registry -> Not able to login using azr login, tried with tenant id still not use.
+AZURE: Repo -> Can we push changes back from Azure repo to Github
