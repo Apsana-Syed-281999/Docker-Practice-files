@@ -1,23 +1,19 @@
-# Starter pipeline
-# Start with a minimal pipeline that you can customize to build and deploy your code.
-# Add steps that build, run tests, deploy, and more:
-# https://aka.ms/yaml
 
 trigger:
 - docker-webapp-task
 
 pool:
-  vmImage: ubuntu-24.04
+  name: mypool
 
 steps:
 - task: SonarQubePrepare@9
   inputs:
-    SonarQube: 'mySonar'
+    SonarQube: 'sonar-svc'
     scannerMode: 'other'
     extraProperties: 'sonar.projectKey=My_Project'
 - task: JavaToolInstaller@1
   inputs:
-    versionSpec: '11'
+    versionSpec: '21'
     jdkArchitectureOption: 'x64'
     jdkSourceOption: 'PreInstalled'
 - task: SonarQubePublish@9
@@ -26,36 +22,34 @@ steps:
 - task: MavenAuthenticate@0
   inputs:
     artifactsFeeds: 'myfeed'
-    mavenServiceConnections: 'maven'
+    mavenServiceConnections: 'artifact-svc'
 - task: Maven@4
   inputs:
+    azureSubscription: 'Azure subscription 1(923e3659-bea2-4dd1-881f-55436292687f)'
     mavenPomFile: 'pom.xml'
     goals: 'clean deploy'
     publishJUnitResults: true
     testResultsFiles: '**/surefire-reports/TEST-*.xml'
-    codeCoverageToolOption: 'JaCoCo'
     javaHomeOption: 'JDKVersion'
     mavenVersionOption: 'Default'
     mavenAuthenticateFeed: false
     effectivePomSkip: false
     sonarQubeRunAnalysis: true
     sqMavenPluginVersionChoice: 'latest'
+- task: CopyFiles@2
+  inputs:
+    SourceFolder: '$(Build.SourcesDirectory)/target'
+    Contents: '**'
+    TargetFolder: '$(Build.SourcesDirectory)/Docker-app/target'
 - task: Docker@2
   inputs:
-    containerRegistry: 'Docker-svc'
-    repository: 'dockerWebapp'
+    containerRegistry: 'docker-svc'
+    repository: 'web-app'
     command: 'buildAndPush'
     Dockerfile: 'Docker-app/Dockerfile'
 - task: Docker@2
   inputs:
-    containerRegistry: 'Docker-svc'
-    repository: 'DockerWebdb'
+    containerRegistry: 'docker-svc'
+    repository: 'web-db'
     command: 'buildAndPush'
     Dockerfile: 'Docker-db/Dockerfile'
-- task: KubernetesManifest@1
-  inputs:
-    action: 'deploy'
-    connectionType: 'kubernetesServiceConnection'
-    kubernetesServiceConnection: 'k8s-svc'
-    namespace: 'default'
-    manifests: 'manifests/*.yml'
