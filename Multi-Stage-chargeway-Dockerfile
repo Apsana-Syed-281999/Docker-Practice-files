@@ -1,0 +1,19 @@
+# Java
+FROM maven:3.9-eclipse-temurin-21 AS build
+WORKDIR /src
+COPY user-service/pom.xml user-service/
+COPY common/pom.xl common/
+COPY user-service/src user-service/src
+COPY common/src common/src
+RUN --mount=type=cache,target=/root/.m2 \
+        mvn -B -q -pl user-service -am -DskipTests package
+
+FROM eclipse-temurine:21-jre-alpine
+LABEL Dockerfile for user-service
+MAINTAINER Syed Apsana
+WORKDIR /app
+COPY --from=build /src/user-service/target/user-service.jar app.jar
+RUN addgroup -S chargeway && adduser -S chargeway -G chargeway
+USER chargeway
+EXPOSE 8081
+CMD ["java", "-jar", "/app/app.jar" ]
